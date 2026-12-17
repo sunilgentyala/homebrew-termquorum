@@ -3,8 +3,12 @@
 Install the TermQuorum desktop app and command line tools on an Apple silicon Mac:
 
 ```sh
-brew install --cask sunilgentyala/termquorum/termquorum
+brew tap sunilgentyala/termquorum
+brew trust sunilgentyala/termquorum
+brew install --cask termquorum
 ```
+
+Homebrew refuses to load casks from a third-party tap until you trust it, which is the `brew trust` line.
 
 This tap is a convenience. The app is signed ad hoc and is not notarized by Apple, and Homebrew marks downloaded apps as quarantined, so macOS blocks the first launch. Open System Settings, then Privacy & Security, and choose **Open Anyway**, or run:
 
