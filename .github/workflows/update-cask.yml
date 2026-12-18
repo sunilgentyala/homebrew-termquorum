@@ -1,0 +1,33 @@
+name: Update cask
+
+# Checks daily for a newly published TermQuorum release. It can also be run
+# by hand from the Actions tab right after publishing one.
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cask
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/update-cask.sh
+      - name: Commit and push if it changed
+        run: |
+          set -euo pipefail
+          git diff --quiet && exit 0
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/termquorum.rb)"
+          git -c user.name="Sunil Gentyala" -c user.email="sunil.gentyala@ieee.org" \
+            commit -am "Update the TermQuorum cask to $version"
+          git push

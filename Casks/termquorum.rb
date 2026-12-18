@@ -7,9 +7,20 @@ cask "termquorum" do
   desc "Terminal and session manager that gates AI agent commands"
   homepage "https://sunilgentyala.com/termquorum/"
 
+  # Every 0.x release is marked as a pre-release, so :github_latest finds nothing.
   livecheck do
     url :url
-    strategy :github_latest
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_releases do |json, regex|
+      json.filter_map do |release|
+        next if release["draft"]
+
+        match = release["tag_name"]&.match(regex)
+        next if match.blank?
+
+        match[1]
+      end
+    end
   end
 
   depends_on arch: :arm64
