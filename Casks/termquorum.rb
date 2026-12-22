@@ -1,6 +1,6 @@
 cask "termquorum" do
-  version "0.1.0"
-  sha256 "8f56bf56f059e4f4c114db62a38befd20f8476f7d1ad5a9964e385093372e266"
+  version "0.1.1"
+  sha256 "3f6bd7f28904dca8a64228f7ebd287410d160b6dab17334c5fa8c00d3f594c9b"
 
   url "https://github.com/sunilgentyala/termquorum/releases/download/v#{version}/TermQuorum_#{version}_aarch64.dmg"
   name "TermQuorum"
